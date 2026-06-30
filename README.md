@@ -253,17 +253,6 @@ aws devops-agent list-associations --agent-space-id "<TEAM_A_SPACE_ID>" --region
 | TeamA-Only | "Team A 계정의 리소스 보여줘" | ✅ 응답 |
 | TeamA-Only | "Team B 계정의 리소스 보여줘" | ❌ 접근 불가 |
 
----
-
-## Troubleshooting
-
-| 에러 | 원인 | 해결 |
-|---|---|---|
-| `Cross-account pass role is not allowed` | 링크드 계정은 `aws` 타입이 아닌 `sourceAws` 타입 사용 | configuration을 `{"sourceAws":{...}}` 로 변경 |
-| `SourceArn and SourceAccount Role validation failed` | Trust policy에 SourceAccount 조건 누락 | Role의 trust policy에 `aws:SourceAccount` 조건 추가 |
-| `Monitor Association not found` | source 연결 전 monitor 계정 미등록 | 해당 Space에 monitor 계정 먼저 연결 |
-| `Invalid serviceId` | service-id 값 오류 | AWS 계정 연결 시 service-id는 반드시 `"aws"` 사용 |
-| `accountType` enum 에러 | sourceAws의 accountType은 `"source"`만 허용 | `"monitor"` → `"source"` 로 변경 |
 
 ---
 
